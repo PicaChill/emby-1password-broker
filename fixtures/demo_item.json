@@ -1,0 +1,49 @@
+{
+  "id": "DUMMY_ITEM_ID_TO_BE_FILLED_BY_USER",
+  "title": "Demo Emby",
+  "category": "LOGIN",
+  "fields": [
+    {
+      "id": "username",
+      "label": "username",
+      "type": "STRING",
+      "value": "demo-user"
+    },
+    {
+      "id": "password",
+      "label": "password",
+      "type": "CONCEALED",
+      "value": "DUMMY_ONLY_20260821"
+    },
+    {
+      "id": "service_id",
+      "label": "service_id",
+      "type": "STRING",
+      "value": "demo",
+      "section": {
+        "id": "Identity",
+        "label": "Identity"
+      }
+    },
+    {
+      "id": "Alternate",
+      "label": "Alternate",
+      "type": "URL",
+      "value": "https://old.example.invalid:443",
+      "section": {
+        "id": "Routes",
+        "label": "Routes"
+      }
+    },
+    {
+      "id": "Official",
+      "label": "Official",
+      "type": "URL",
+      "value": "https://official.example.invalid:443",
+      "section": {
+        "id": "Routes",
+        "label": "Routes"
+      }
+    }
+  ]
+}

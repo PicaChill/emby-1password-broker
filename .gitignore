@@ -1,0 +1,39 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Per-user runtime state
+services.json
+audit.jsonl
+Emby1PasswordAI/
+PHASE1_GITHUB_REPOSITORYIZATION_REPORT_*.md
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build output
+build/
+dist/
+
+# Logs and temporary/backup files
+*.log
+*.tmp
+*.bak
+*.backup
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

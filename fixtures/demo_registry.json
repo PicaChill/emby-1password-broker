@@ -1,0 +1,9 @@
+{
+  "demo": {
+    "item_id": "DUMMY_ITEM_ID_TO_BE_FILLED_BY_USER",
+    "allowed_routes": {
+      "alternate": "Alternate",
+      "official": "Official"
+    }
+  }
+}

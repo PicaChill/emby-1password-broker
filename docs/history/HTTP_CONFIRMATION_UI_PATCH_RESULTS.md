@@ -1,0 +1,23 @@
+# HTTP Confirmation Yes/No Patch — Offline Verification
+
+本文件记录 UI 代码与离线测试结果，不是生产执行授权。
+
+```text
+TYPED_INSECURE_HTTP_PROMPT=REMOVED
+HTTP_YES_NO_CONFIRMATION=PRESENT
+HTTP_NO_CAUSES_NO_MUTATION=PASS
+HTTP_YES_PERMITS_ONE_MUTATION=PASS
+HTTP_PATH_HAS_NO_SECOND_GENERIC_CONFIRM=PASS
+NON_HTTP_PATH_STILL_HAS_FINAL_CONFIRM=PASS
+OFFLINE_TESTS=60/60
+REAL_OPENAI_API_CALLS=0
+REAL_OP_CALLS=0
+REAL_1PASSWORD_ACCESS=0
+REAL_EMBY_CONNECTIONS=0
+```
+
+HTTP 风险检测、URL 策略、回读、重放保护、1Password 写入、OpenAI 边界和审计语义
+均未放宽。测试仅使用伪 GUI 依赖、伪 OpenAI 客户端、内存适配器和伪 subprocess
+runner。
+
+下一步：独立审查后再进行真实使用。Codex 没有发起任何真实调用或写入。
