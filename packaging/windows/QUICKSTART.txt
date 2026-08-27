@@ -18,6 +18,7 @@ Local state remains compatible with v0.2.4 and is stored under:
 
 This portable package does not require Python and does not require
 administrator privileges. It does not bundle 1Password Desktop or op.exe.
+Third-party license texts are provided in THIRD_PARTY_NOTICES.txt.
 
 To uninstall, remove the extracted application folder. Local state remains in
 the path above unless you deliberately remove it separately.

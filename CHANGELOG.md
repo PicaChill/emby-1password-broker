@@ -18,8 +18,9 @@ All notable project changes will be documented in this file.
 
 - Portable Windows distribution that does not require a separate Python installation.
 - Startup checks for 1Password CLI availability, usable CLI integration, `OPENAI_API_KEY`, and the local state directory.
-- Reproducible PyInstaller onedir build configuration and a release-ready Windows x64 ZIP layout.
+- Pinned PyInstaller onedir packaging configuration and a release-ready Windows x64 ZIP layout.
 - Portable Windows setup, state-compatibility, uninstall, and unsigned-executable guidance.
+- Third-party redistribution notices for the bundled Windows runtime and dependencies.
 
 ### Changed
 

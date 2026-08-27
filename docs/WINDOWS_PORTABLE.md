@@ -4,6 +4,9 @@ The v0.3.0 Windows package is a portable, self-contained application folder.
 It includes the Python runtime needed by Emby 1Password Broker, so a separate
 Python installation and `pip install` are not required.
 
+Third-party license texts for the bundled runtime and Python dependencies are
+provided in `THIRD_PARTY_NOTICES.txt` beside the executable.
+
 ## Start
 
 1. Download `Emby-1Password-Broker-v0.3.0-Windows-x64.zip` from GitHub Releases.
