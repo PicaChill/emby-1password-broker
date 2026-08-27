@@ -4,7 +4,7 @@ Windows-first desktop tool for turning an Emby account notification into a revie
 
 The application keeps credential values and endpoint URLs local, asks OpenAI to structure only a sanitized representation, shows a local preview, and requires explicit confirmation before any 1Password mutation.
 
-Status: the current public release is `v0.2.4`. This development branch prepares an audited `v0.3.0` portable Windows candidate; the candidate is not published yet. There is no installer, signed executable, auto-updater, macOS build, Linux GUI, web app, or server mode in this phase.
+Status: `v0.3.0` is available as a portable Windows release from GitHub Releases. There is no installer, signed executable, auto-updater, macOS build, Linux GUI, web app, or server mode in this phase.
 
 ## What it does
 
@@ -52,8 +52,7 @@ Read [SECURITY.md](SECURITY.md) before using real account data.
 
 ## Windows portable package (recommended for normal users)
 
-After `v0.3.0` completes independent audit and is published, download
-`Emby-1Password-Broker-v0.3.0-Windows-x64.zip` from GitHub Releases. Extract the
+Download `Emby-1Password-Broker-v0.3.0-Windows-x64.zip` from GitHub Releases. Extract the
 entire ZIP, open the extracted folder, and double-click
 `Emby-1Password-Broker.exe`.
 
