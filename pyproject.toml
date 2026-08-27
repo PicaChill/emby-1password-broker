@@ -1,6 +1,6 @@
 [project]
 name = "emby-1password-broker"
-version = "0.2.4"
+version = "0.3.0"
 description = "Review-gated Emby notice to 1Password production MVP"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -11,6 +11,9 @@ dev = [
   "build>=1.2.2",
   "pytest>=8.0",
   "wheel>=0.43",
+]
+windows-build = [
+  "pyinstaller==6.22.2",
 ]
 
 [project.scripts]

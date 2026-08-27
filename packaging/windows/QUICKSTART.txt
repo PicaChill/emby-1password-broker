@@ -1,0 +1,26 @@
+Emby 1Password Broker v0.3.0 - Windows Portable
+=================================================
+
+1. Extract the entire ZIP. Do not run the executable from inside the ZIP.
+2. Install and unlock 1Password Desktop.
+3. Install 1Password CLI 2.x, enable desktop-app CLI integration, and sign in.
+4. Provide OPENAI_API_KEY to the application process using a trusted local
+   secret-management method. The application does not save this key.
+5. Double-click Emby-1Password-Broker.exe.
+
+The startup panel reports whether 1Password CLI, CLI integration, the OpenAI
+API key, and the local state directory are ready. Startup checks do not create
+or change a 1Password item and do not call OpenAI.
+
+Local state remains compatible with v0.2.4 and is stored under:
+
+  %LOCALAPPDATA%\Emby1PasswordAI\
+
+This portable package does not require Python and does not require
+administrator privileges. It does not bundle 1Password Desktop or op.exe.
+
+To uninstall, remove the extracted application folder. Local state remains in
+the path above unless you deliberately remove it separately.
+
+This executable is unsigned. Windows SmartScreen or antivirus products may
+show a reputation warning; no promise is made that warnings will never occur.

@@ -1,10 +1,10 @@
 # Emby 1Password Broker
 
-Windows-first, pre-public-release desktop tool for turning an Emby account notification into a reviewed 1Password Login item.
+Windows-first desktop tool for turning an Emby account notification into a reviewed 1Password Login item.
 
 The application keeps credential values and endpoint URLs local, asks OpenAI to structure only a sanitized representation, shows a local preview, and requires explicit confirmation before any 1Password mutation.
 
-Status: `v0.2.4` / pre-public-release. There is no installer, GitHub Release, auto-updater, macOS build, Linux GUI, web app, or server mode in this phase.
+Status: the current public release is `v0.2.4`. This development branch prepares an audited `v0.3.0` portable Windows candidate; the candidate is not published yet. There is no installer, signed executable, auto-updater, macOS build, Linux GUI, web app, or server mode in this phase.
 
 ## What it does
 
@@ -50,10 +50,35 @@ See [BEHAVIOR_INVENTORY.md](BEHAVIOR_INVENTORY.md) for the source-and-test-backe
 
 Read [SECURITY.md](SECURITY.md) before using real account data.
 
+## Windows portable package (recommended for normal users)
+
+After `v0.3.0` completes independent audit and is published, download
+`Emby-1Password-Broker-v0.3.0-Windows-x64.zip` from GitHub Releases. Extract the
+entire ZIP, open the extracted folder, and double-click
+`Emby-1Password-Broker.exe`.
+
+The portable package includes its Python runtime. It does not require a Python
+installation, `pip`, administrator privileges, a registry-based installation,
+or a `Program Files` deployment. It remains dependent on separately installed
+1Password Desktop and 1Password CLI 2.x, and it reads `OPENAI_API_KEY` from the
+application process environment without storing it.
+
+At startup, a non-mutating status panel checks:
+
+- 1Password CLI availability;
+- usable 1Password CLI/Desktop authentication state;
+- `OPENAI_API_KEY` presence;
+- write access to the existing `%LOCALAPPDATA%\Emby1PasswordAI\` state path.
+
+The Phase 1 executable is unsigned, so Windows SmartScreen or antivirus
+products may show a reputation warning. See
+[Windows portable package](docs/WINDOWS_PORTABLE.md) for setup, state, and
+uninstall details.
+
 ## Requirements
 
 - Windows 10 or Windows 11;
-- Python 3.11 or newer, including Tkinter;
+- Python 3.11 or newer, including Tkinter, for source/developer installs only;
 - 1Password Desktop;
 - 1Password CLI 2.x (`op`) with desktop-app CLI integration enabled;
 - an existing 1Password vault named `Emby`;
@@ -61,7 +86,7 @@ Read [SECURITY.md](SECURITY.md) before using real account data.
 
 The package uses the official `openai` Python SDK. The default model is defined in source and can be overridden for the current process with `OPENAI_MODEL`; compatibility of another model with the strict schema is the user's responsibility.
 
-## Quick start
+## Developer/source install
 
 Clone or unpack the repository, then run in PowerShell:
 
@@ -124,7 +149,15 @@ Build source and wheel artifacts locally:
 .\scripts\build.ps1
 ```
 
-Build output is local-only and ignored. Phase 1 does not publish a package or executable.
+Build the local Windows portable candidate with the pinned packaging extra:
+
+```powershell
+py -3.11 -m pip install -e ".[dev,windows-build]"
+.\scripts\build-windows.ps1
+```
+
+Build output is local-only and ignored until a separate audit and publication
+phase authorizes upload.
 
 ## Failure behavior
 
@@ -142,7 +175,7 @@ The old item is not archived before the replacement is verified and registered. 
 ## Known limitations
 
 - Windows-first GUI and operational assumptions;
-- no installer or signed executable;
+- no installer or signed executable; the portable EXE is unsigned;
 - no network reachability, ownership, or TLS-certificate probe for Emby routes;
 - a fixed production vault name (`Emby`);
 - no multi-process lock for the local registry;

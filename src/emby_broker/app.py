@@ -9,6 +9,7 @@ from .audit import AuditWriter
 from .planner import OpenAIPlanner
 from .production_op_adapter import ProductionOpAdapter
 from .production_registry import ServiceRegistry
+from .startup_checks import StartupReport, check_startup_environment
 from .workflow import PreparedSession, ProductionWorkflow, render_local_preview
 
 
@@ -17,7 +18,13 @@ RECREATE_CONFIRM_TEXT = "确认重建并替换"
 
 
 class Emby1PasswordApp:
-    def __init__(self, root: tk.Tk, workflow: ProductionWorkflow) -> None:
+    def __init__(
+        self,
+        root: tk.Tk,
+        workflow: ProductionWorkflow,
+        *,
+        startup_report: StartupReport | None = None,
+    ) -> None:
         self.root = root
         self.workflow = workflow
         self.session: PreparedSession | None = None
@@ -27,6 +34,11 @@ class Emby1PasswordApp:
 
         frame = ttk.Frame(root, padding=12)
         frame.pack(fill="both", expand=True)
+        if startup_report is not None:
+            checks = ttk.LabelFrame(frame, text="Startup checks", padding=8)
+            checks.pack(fill="x", pady=(0, 10))
+            for line in startup_report.lines():
+                ttk.Label(checks, text=line, wraplength=840).pack(anchor="w")
         ttk.Label(frame, text="粘贴完整 Emby 通知（原文只保留在本窗口内存）").pack(anchor="w")
         self.raw = tk.Text(frame, height=14, wrap="word")
         self.raw.pack(fill="x", pady=(4, 8))
@@ -164,6 +176,16 @@ class Emby1PasswordApp:
 def main() -> int:
     root = tk.Tk()
     root.withdraw()
+    startup_report = check_startup_environment()
+    if not startup_report.local_state_ready:
+        messagebox.showerror(
+            "启动环境检查失败",
+            "本地状态目录不可用或不可写。请允许当前用户访问 "
+            "%LOCALAPPDATA%\\Emby1PasswordAI 后重试。",
+            parent=root,
+        )
+        root.destroy()
+        return 2
     try:
         registry = ServiceRegistry().load()
         workflow = ProductionWorkflow(
@@ -181,7 +203,7 @@ def main() -> int:
         root.destroy()
         return 2
     root.deiconify()
-    Emby1PasswordApp(root, workflow)
+    Emby1PasswordApp(root, workflow, startup_report=startup_report)
     root.mainloop()
     return 0
 

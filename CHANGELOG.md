@@ -12,6 +12,20 @@ All notable project changes will be documented in this file.
 - Preserved v0.2.4 core behavior.
 - Replaced private-looking test aliases and identifiers with explicit synthetic fixtures.
 
+## 0.3.0
+
+### Added
+
+- Portable Windows distribution that does not require a separate Python installation.
+- Startup checks for 1Password CLI availability, usable CLI integration, `OPENAI_API_KEY`, and the local state directory.
+- Reproducible PyInstaller onedir build configuration and a release-ready Windows x64 ZIP layout.
+- Portable Windows setup, state-compatibility, uninstall, and unsigned-executable guidance.
+
+### Changed
+
+- Preserved `%LOCALAPPDATA%\Emby1PasswordAI\` as the runtime state location.
+- Kept startup checks non-mutating and retained the v0.2.4 preview and confirmation workflow.
+
 ## 0.2.4 - 2026-08-22
 
 ### Changed
