@@ -13,6 +13,7 @@ from .planner import OpenAIPlanner
 from .production_op_adapter import ProductionOpAdapter
 from .production_registry import ServiceRegistry
 from .startup_checks import StartupReport, check_startup_environment
+from .warning_presentation import warning_labels_for_display
 from .workflow import PreparedSession, ProductionWorkflow, render_local_preview
 
 
@@ -690,8 +691,9 @@ class Emby1PasswordApp:
         route_rows: list[tuple[str, str]] = []
         for route in session.routes:
             suffix = ""
-            if route.warnings:
-                suffix = f"  ·  风险提示：{', '.join(route.warnings)}"
+            route_warning_labels = warning_labels_for_display(route.warnings)
+            if route_warning_labels:
+                suffix = f"  ·  风险提示：{', '.join(route_warning_labels)}"
             route_rows.append((route.label, f"{route.new_url}{suffix}"))
         self._card(
             self.preview_body,
@@ -709,11 +711,12 @@ class Emby1PasswordApp:
             if item.role not in known_roles
         )
         self._card(self.preview_body, "订阅信息", subscription_rows)
-        if session.warnings:
+        session_warning_labels = warning_labels_for_display(session.warnings)
+        if session_warning_labels:
             self._card(
                 self.preview_body,
                 "需要人工复核",
-                tuple(("提示", warning) for warning in session.warnings),
+                tuple(("提示", warning) for warning in session_warning_labels),
             )
         self.preview_canvas.yview_moveto(0)
 
