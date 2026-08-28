@@ -2,7 +2,7 @@
 
 把 Emby 账号通知粘贴进来，在本地隔离敏感信息，检查识别结果后再安全写入 1Password。
 
-当前公开稳定版为 `v0.3.0`。本分支准备 `v0.3.1` 中文界面候选包；它仍是便携式 Windows 应用，没有安装器、自动更新、macOS/Linux 图形界面、网页端或服务端模式。
+当前公开稳定版为 [v0.3.1](https://github.com/PicaChill/emby-1password-broker/releases/tag/v0.3.1)。它仍是便携式 Windows 应用，没有安装器、自动更新、macOS/Linux 图形界面、网页端或服务端模式。
 
 ## 它如何工作
 
@@ -42,7 +42,7 @@
 
 ## Windows 便携版
 
-正式用户应从 GitHub Releases 下载当前稳定版 ZIP；`v0.3.1` 在正式发布前仅作为本地审查候选。解压整个 ZIP 后，双击 `Emby-1Password-Broker.exe`。
+正式用户应从 [GitHub Releases](https://github.com/PicaChill/emby-1password-broker/releases/latest) 下载当前稳定版 ZIP。解压整个 ZIP 后，双击 `Emby-1Password-Broker.exe`。
 
 便携包自带 Python 运行时，不需要另装 Python、`pip`、管理员权限，也不会写入 `Program Files`。它仍依赖：
 
