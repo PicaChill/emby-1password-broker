@@ -1,7 +1,7 @@
 [project]
 name = "emby-1password-broker"
-version = "0.3.0"
-description = "Review-gated Emby notice to 1Password production MVP"
+version = "0.3.1"
+description = "Chinese-first, review-gated Emby notice to 1Password desktop tool"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["openai>=1.68.0"]

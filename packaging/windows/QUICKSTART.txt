@@ -1,27 +1,24 @@
-Emby 1Password Broker v0.3.0 - Windows Portable
-=================================================
+Emby 1Password Broker v0.3.1 - Windows 便携版
+================================================
 
-1. Extract the entire ZIP. Do not run the executable from inside the ZIP.
-2. Install and unlock 1Password Desktop.
-3. Install 1Password CLI 2.x, enable desktop-app CLI integration, and sign in.
-4. Provide OPENAI_API_KEY to the application process using a trusted local
-   secret-management method. The application does not save this key.
-5. Double-click Emby-1Password-Broker.exe.
+1. 解压整个 ZIP；不要直接在 ZIP 压缩包内运行程序。
+2. 安装并解锁 1Password Desktop。
+3. 安装 1Password CLI 2.x，启用桌面端 CLI 集成并登录。
+4. 通过可信的本地秘密管理方式，把 OPENAI_API_KEY 提供给应用进程。
+   应用只检查它是否存在，不会保存或显示密钥值。
+5. 双击 Emby-1Password-Broker.exe。
 
-The startup panel reports whether 1Password CLI, CLI integration, the OpenAI
-API key, and the local state directory are ready. Startup checks do not create
-or change a 1Password item and do not call OpenAI.
+顶部状态条会报告 1Password CLI、桌面端集成、OpenAI API 密钥和本地状态
+目录是否就绪。启动检查不会创建或更改 1Password 项目，也不会调用 OpenAI。
 
-Local state remains compatible with v0.2.4 and is stored under:
+本地状态与 v0.2.4/v0.3.0 保持兼容，位置为：
 
   %LOCALAPPDATA%\Emby1PasswordAI\
 
-This portable package does not require Python and does not require
-administrator privileges. It does not bundle 1Password Desktop or op.exe.
-Third-party license texts are provided in THIRD_PARTY_NOTICES.txt.
+便携包不要求另装 Python，也不需要管理员权限。它不包含 1Password Desktop
+或 op.exe。第三方许可文本见 THIRD_PARTY_NOTICES.txt。
 
-To uninstall, remove the extracted application folder. Local state remains in
-the path above unless you deliberately remove it separately.
+卸载时删除解压后的应用文件夹即可。除非你主动另行删除，上述本地状态目录会保留。
 
-This executable is unsigned. Windows SmartScreen or antivirus products may
-show a reputation warning; no promise is made that warnings will never occur.
+本 EXE 未签名。Windows SmartScreen 或杀毒软件可能显示信誉提示，项目不承诺
+完全避免此类警告。

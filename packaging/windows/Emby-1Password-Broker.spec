@@ -39,5 +39,5 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name="Emby-1Password-Broker-v0.3.0-Windows-x64",
+    name="Emby-1Password-Broker-v0.3.1-Windows-x64",
 )

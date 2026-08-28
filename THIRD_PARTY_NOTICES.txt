@@ -1,7 +1,7 @@
 THIRD-PARTY NOTICES
 ===================
 
-Emby 1Password Broker v0.3.0 Windows portable distribution
+Emby 1Password Broker v0.3.1 Windows portable distribution
 
 The sections below reproduce license material from the named installed
 distributions or official upstream sources. Component headings record

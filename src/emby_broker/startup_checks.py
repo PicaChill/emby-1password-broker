@@ -83,9 +83,9 @@ def check_startup_environment(
         key="op_cli",
         label="1Password CLI",
         ok=op_present,
-        summary="available" if op_present else "missing",
+        summary="已就绪" if op_present else "未安装",
         guidance=(
-            "Install 1Password CLI 2.x."
+            "请安装 1Password CLI 2.x。"
             if not op_present
             else ""
         ),
@@ -109,11 +109,11 @@ def check_startup_environment(
             integration_ok = False
     integration_check = StartupCheck(
         key="op_integration",
-        label="1Password integration",
+        label="1Password 集成",
         ok=integration_ok,
-        summary="available" if integration_ok else "unavailable",
+        summary="已连接" if integration_ok else "未连接",
         guidance=(
-            "Unlock 1Password Desktop, enable CLI integration, and sign in."
+            "请解锁 1Password 桌面端，启用 CLI 集成并登录。"
             if not integration_ok
             else ""
         ),
@@ -122,11 +122,11 @@ def check_startup_environment(
     api_key_present = bool(values.get("OPENAI_API_KEY", "").strip())
     api_key_check = StartupCheck(
         key="openai_api_key",
-        label="OpenAI API key",
+        label="OpenAI API 密钥",
         ok=api_key_present,
-        summary="available in process environment" if api_key_present else "missing",
+        summary="当前进程可用" if api_key_present else "未提供",
         guidance=(
-            "Provide OPENAI_API_KEY through a trusted process environment and restart."
+            "请通过可信的进程环境提供 OPENAI_API_KEY，然后重启应用。"
             if not api_key_present
             else ""
         ),
@@ -147,11 +147,11 @@ def check_startup_environment(
             local_state_ok = False
     local_state_check = StartupCheck(
         key="local_state",
-        label="Local state",
+        label="本地状态",
         ok=local_state_ok,
-        summary="writable" if local_state_ok else "unavailable or not writable",
+        summary="可写" if local_state_ok else "不可用或不可写",
         guidance=(
-            "Allow user-space access to %LOCALAPPDATA%\\Emby1PasswordAI."
+            "请允许当前用户访问 %LOCALAPPDATA%\\Emby1PasswordAI。"
             if not local_state_ok
             else ""
         ),

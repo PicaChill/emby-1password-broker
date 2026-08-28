@@ -12,7 +12,7 @@ $license = Join-Path $repoRoot 'LICENSE'
 $thirdPartyNotices = Join-Path $repoRoot 'THIRD_PARTY_NOTICES.txt'
 $zipHelper = Join-Path $repoRoot 'scripts\create-portable-zip.py'
 $distRoot = Join-Path $repoRoot 'dist'
-$bundleName = 'Emby-1Password-Broker-v0.3.0-Windows-x64'
+$bundleName = 'Emby-1Password-Broker-v0.3.1-Windows-x64'
 $bundleDir = Join-Path $distRoot $bundleName
 $zipPath = Join-Path $distRoot ($bundleName + '.zip')
 $workPath = Join-Path $repoRoot 'build\pyinstaller-windows'
@@ -22,8 +22,8 @@ if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
 }
 
 $projectText = Get-Content -LiteralPath $pyproject -Raw
-if ($projectText -notmatch '(?m)^version = "0\.3\.0"$') {
-    throw 'pyproject.toml must declare version 0.3.0 before the Windows build.'
+if ($projectText -notmatch '(?m)^version = "0\.3\.1"$') {
+    throw 'pyproject.toml must declare version 0.3.1 before the Windows build.'
 }
 
 if ([string]::IsNullOrWhiteSpace($PythonExe)) {

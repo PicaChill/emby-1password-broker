@@ -12,6 +12,21 @@ All notable project changes will be documented in this file.
 - Preserved v0.2.4 core behavior.
 - Replaced private-looking test aliases and identifiers with explicit synthetic fixtures.
 
+## 0.3.1 - 2026-08-28
+
+### Changed
+
+- Reworked the Tkinter/ttk desktop UI into a Chinese-first three-step flow: paste, review, and confirm.
+- Added a restrained dark visual system, compact readiness indicators, grouped preview cards, and clearer primary actions.
+- Kept usernames and credentials masked in the visual preview and retained the existing HTTP, service-identity, and recreate confirmations.
+- Added Windows DPI-aware startup behavior and responsive minimum-window sizing.
+- Updated the Windows portable candidate name and user documentation for v0.3.1.
+
+### Validation
+
+- Added focused checks for Chinese startup labels, primary action wording, v0.3.1 labeling, unchanged dangerous confirmations, and API-key value non-rendering.
+- Preserved the v0.3.0 security workflow, adapters, registry, audit, secret-reference, URL-policy, and route-candidate implementation files unchanged.
+
 ## 0.3.0
 
 ### Added
